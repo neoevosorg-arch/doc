@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deployment Guide — Neo AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}:root{--primary:#0052ff;--canvas:#fff;--surface-soft:#f7f7f7;--surface-strong:#eef0f3;--hairline:#dee1e6;--ink:#0a0b0d;--body:#5b616e;--muted-text:#7c828a;--on-primary:#fff;--surface-dark:#0a0b0d;--radius:0.625rem;--radius-pill:100px;--font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-mono:'SF Mono','Fira Code',monospace}html{scroll-behavior:smooth;font-size:16px}body{font-family:var(--font-sans);color:var(--ink);background:var(--surface-soft);line-height:1.6;-webkit-font-smoothing:antialiased}.layout{display:flex;min-height:100vh}.sidebar{position:fixed;top:0;left:0;bottom:0;z-index:50;width:260px;background:var(--canvas);border-right:1px solid var(--hairline);display:flex;flex-direction:column;transition:transform .3s}.sidebar-header{display:flex;align-items:center;gap:8px;padding:20px 24px;border-bottom:1px solid var(--hairline)}.sidebar-logo{font-size:1.25rem;font-weight:600;letter-spacing:-.02em}.sidebar-logo .light{font-weight:300;color:var(--primary)}.sidebar-logo .norm{font-weight:400;color:var(--primary)}.sidebar-logo .bold{font-weight:700;color:var(--ink)}.sidebar-nav{flex:1;overflow-y:auto;padding:16px 12px}.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radius);font-size:.875rem;font-weight:500;color:var(--body);text-decoration:none;transition:all .15s}.sidebar-nav a:hover{background:var(--surface-strong);color:var(--ink)}.sidebar-nav a.active{background:rgba(0,82,255,.08);color:var(--primary)}.sidebar-nav a .num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--surface-strong);font-size:.75rem;font-weight:600;color:var(--muted-text);flex-shrink:0}.sidebar-nav a.active .num{background:var(--primary);color:var(--on-primary)}.sidebar-toggle{display:none;position:fixed;top:16px;left:16px;z-index:60;background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--radius);padding:8px 10px;cursor:pointer;font-size:1.25rem;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}.main{flex:1;margin-left:260px;min-height:100vh}.hero{background:linear-gradient(135deg,var(--canvas),var(--surface-soft));border-bottom:1px solid var(--hairline);padding:64px 64px 48px}.hero h1{font-size:2.25rem;font-weight:600;letter-spacing:-.03em;color:var(--ink);margin-bottom:12px}.hero p{font-size:1.0625rem;color:var(--body);max-width:640px;line-height:1.7}.hero .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,82,255,.08);color:var(--primary);font-size:.75rem;font-weight:600;padding:4px 12px;border-radius:var(--radius-pill);margin-bottom:16px}.content{padding:48px 64px 80px;max-width:800px}.content section{margin-bottom:56px}.content section:target{scroll-margin-top:24px}.content h2{font-size:1.5rem;font-weight:600;letter-spacing:-.02em;color:var(--ink);margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--primary)}.content h3{font-size:1.125rem;font-weight:600;color:var(--ink);margin-top:32px;margin-bottom:12px}.content h4{font-size:.9375rem;font-weight:600;color:var(--ink);margin-top:24px;margin-bottom:8px}.content p{font-size:.9375rem;color:var(--body);margin-bottom:16px;line-height:1.7}.content p strong{color:var(--ink);font-weight:600}.content ul,.content ol{margin:0 0 16px 24px;font-size:.9375rem;color:var(--body);line-height:1.7}.content li{margin-bottom:6px}.content blockquote{margin:16px 0 20px;padding:14px 20px;background:var(--surface-soft);border-left:3px solid var(--primary);border-radius:0 var(--radius) var(--radius) 0;font-size:.875rem;color:var(--body);line-height:1.6}.content blockquote strong{color:var(--ink)}.content table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:.875rem;border-radius:var(--radius);overflow:hidden}.content th{background:var(--surface-strong);color:var(--ink);font-weight:600;text-align:left;padding:10px 14px;border-bottom:1px solid var(--hairline)}.content td{padding:10px 14px;border-bottom:1px solid var(--hairline);color:var(--body)}.content code{font-family:var(--font-mono);font-size:.8125rem;background:var(--surface-strong);padding:2px 6px;border-radius:4px;color:var(--ink)}.content pre{margin:16px 0 24px;padding:20px 24px;background:var(--surface-dark);border-radius:var(--radius);overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.8125rem;line-height:1.6;word-break:normal;white-space:pre}.content pre code{background:none;padding:0;color:#e1e4e8;font-size:inherit;word-break:normal;white-space:pre}.content img{max-width:100%;border-radius:var(--radius);border:1px solid var(--hairline);margin:16px 0;height:auto}.content img[width]{max-width:400px;width:auto}.content table{word-break:normal;white-space:nowrap}.checklist{list-style:none;margin-left:0}.checklist li{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;margin-bottom:4px;background:var(--canvas);border-radius:var(--radius);border:1px solid var(--hairline)}.checklist li .check{color:#05b169;font-size:1.125rem;flex-shrink:0}.overlay{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.3)}.overlay.open{display:block}@media(max-width:768px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.sidebar-toggle{display:block}.main{margin-left:0}.hero{padding:72px 24px 32px}.hero h1{font-size:1.625rem}.content{padding:32px 24px 64px}.content table{white-space:normal;font-size:.8125rem}.content td,.content th{padding:8px 10px}.content pre{margin:16px -12px;border-radius:0;padding:16px 20px;font-size:.75rem;width:calc(100% + 24px)}}@media(min-width:769px)and(max-width:1024px){.hero{padding:48px 40px 36px}.content{padding:40px 40px 64px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<button class="sidebar-toggle" id="menuToggle" aria-label="Menu">☰</button>
+<div class="overlay" id="overlay"></div>
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-header"><span class="sidebar-logo"><span class="light">n</span><span class="norm">eo</span><span class="bold">AI</span></span></div>
+<nav class="sidebar-nav">
+<a href="#s1" class="active"><span class="num">1</span> Prerequisites</a>
+<a href="#s2"><span class="num">2</span> Unzip + GitHub</a>
+<a href="#s3"><span class="num">3</span> Configure Supabase</a>
+<a href="#s4"><span class="num">4</span> Deploy to Netlify</a>
+<a href="#s5"><span class="num">5</span> Post-Deployment</a>
+<a href="#s6"><span class="num">6</span> Troubleshooting</a>
+</nav>
+</aside>
+<div class="main">
+<header class="hero">
+<span class="badge">📖 Deployment Guide</span>
+<h1>Deploy Neo AI to Production</h1>
+<p>Whether you are a solo freelancer or an agency owner, this guide walks you through every step — from unzipping the files to going live on your own domain.</p>
+</header>
+<div class="content">
+
+<!-- ============================================================ -->
+<!-- SECTION 1                                                      -->
+<!-- ============================================================ -->
+<section id="s1">
+<h2>1. What You Will Need Before You Start</h2>
+<p>Neo AI depends on three cloud services. All three offer <strong>free tiers</strong> — enough to get started. Set up these accounts first.</p>
+
+<h3>1.1 A GitHub Account</h3>
+<blockquote><strong>Why:</strong> GitHub stores your code and connects to Netlify so every update deploys automatically.</blockquote>
+<ul>
+<li>Go to <a href="https://github.com" target="_blank">github.com</a> and create a free account.</li>
+<li>No paid plan needed.</li>
+</ul>
+
+<h3>1.2 A Supabase Account</h3>
+<blockquote><strong>Why:</strong> Supabase provides your database (PostgreSQL), user authentication, file storage, and the vector database powering the AI knowledge base (<strong>RAG</strong>).</blockquote>
+<ul>
+<li>Go to <a href="https://supabase.com" target="_blank">supabase.com</a> and sign up for the <strong>Free Plan</strong>.</li>
+<li>You can run 2 projects on the free tier.</li>
+<li>No credit card required.</li>
+</ul>
+
+<h3>1.3 A Netlify Account</h3>
+<blockquote><strong>Why:</strong> Netlify hosts your live website. It handles builds, SSL certificates, and custom domains automatically.</blockquote>
+<ul>
+<li>Go to <a href="https://netlify.com" target="_blank">netlify.com</a> and sign up for the <strong>Free Plan</strong>.</li>
+<li>300 credits/month where 15 credits per build — plenty for a growing agency.</li>
+<li>Sign up with your <strong>GitHub account</strong> for the smoothest setup.</li>
+</ul>
+
+<h3>1.4 An AI Provider API Key</h3>
+<blockquote><strong>Why:</strong> Neo AI generates proposals using AI. You need at least one API key from a supported provider.</blockquote>
+
+<table>
+<thead><tr><th>Provider</th><th>Free Tier?</th><th>Where to Get It</th></tr></thead>
+<tbody>
+<tr><td><strong>OpenAI</strong></td><td>No (pay-as-you-go)</td><td><a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com/api-keys</a></td></tr>
+<tr><td><strong>Anthropic (Claude)</strong></td><td>No (pay-as-you-go)</td><td><a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></td></tr>
+<tr><td><strong>Google (Gemini)</strong></td><td>✅ Free tier</td><td><a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a></td></tr>
+<tr><td><strong>Groq</strong></td><td>✅ Generous free tier</td><td><a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a></td></tr>
+<tr><td><strong>OpenRouter</strong></td><td>No (pay-as-you-go)</td><td><a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a></td></tr>
+<tr><td><strong>DeepSeek</strong></td><td>No (pay-as-you-go)</td><td><a href="https://platform.deepseek.com" target="_blank">platform.deepseek.com</a></td></tr>
+<tr><td><strong>Local LLM</strong></td><td>✅ Free (100%)</td><td>LM Studio or Ollama on your machine</td></tr>
+</tbody>
+</table>
+
+<blockquote><strong>Tip for beginners:</strong> Start with <strong>Groq</strong> — generous free tier, fast inference, and the easiest to set up.</blockquote>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 2                                                      -->
+<!-- ============================================================ -->
+<section id="s2">
+<h2>2. Unzip the Files and Upload to GitHub</h2>
+
+<h3>2.1 Extract the Files</h3>
+<ol>
+<li>Locate the zip file you downloaded.</li>
+<li>Extract it to a folder on your computer. Name it something like <code>NeoAI</code> (no spaces).</li>
+</ol>
+
+<pre><code>NeoAI/
+├── smart-proposal-generator/    # Main application
+├── DOCUMENTATION/                   
+├── 
+├── LICENSE
+├── README.md
+└── ...</code></pre>
+
+<h3>2.2 Create a New Repository on GitHub</h3>
+<ol>
+<li>Log in to your GitHub account.</li>
+<li>Click the green <strong>"New"</strong> button (top-left), or go to <a href="https://github.com/new" target="_blank">github.com/new</a>.</li>
+<li>Name your repository (e.g. <code>Neo AI</code>).</li>
+<li>Choose <strong>Public</strong> or <strong>Private</strong> — either works.</li>
+<li><strong>Do NOT</strong> check "Add a README" or ".gitignore" — we already have those.</li>
+<li>Click <strong>Create repository</strong>.</li>
+</ol>
+<p>Keep this page open — you will use the commands shown next.</p>
+
+<h3>2.3 Upload Your Code</h3>
+<p>Open <strong>Terminal</strong> (macOS) or <strong>Command Prompt / PowerShell</strong> (Windows).</p>
+
+<pre><code># Navigate to the folder you extracted
+cd ~/Downloads/Neo AI
+
+# Initialize Git
+git init
+git branch -M main
+
+# Add all files (respects .gitignore automatically)
+git add .
+
+# Commit
+git commit -m "Initial commit: Neo AI"
+
+# Connect to your GitHub repository
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+
+# Push to GitHub
+git push -u origin main</code></pre>
+
+<blockquote>Replace <code>YOUR_USERNAME</code> and <code>YOUR_REPO</code> with your actual GitHub username and repository name.</blockquote>
+
+<h3>2.4 Verify</h3>
+<p>Go to your GitHub repository page in the browser and refresh. You should see all the files listed. If you do, you are ready for the next step.</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 3                                                      -->
+<!-- ============================================================ -->
+<section id="s3">
+<h2>3. Configure Supabase</h2>
+<p>This is the most important step. We will set up the database, configure authentication, and prepare file storage.</p>
+
+<h3>3.1 Create a Supabase Project</h3>
+<ol>
+<li>Log in to <a href="https://supabase.com" target="_blank">supabase.com</a>.</li>
+<li>Click <strong>"New project"</strong>.</li>
+<li>Fill in:
+<ul>
+<li><strong>Name:</strong> "Neo AI" (or anything you like)</li>
+<li><strong>Database Password:</strong> Click <strong>"Generate a secure password"</strong> — save this somewhere safe (you will need it later).</li>
+<li><strong>Region:</strong> Choose the one closest to your customers.</li>
+</ul>
+</li>
+<li>Click <strong>"Create new project"</strong>.</li>
+</ol>
+<blockquote>Supabase takes about 2-3 minutes to provision your database.</blockquote>
+
+<h3>3.2 Find Your Supabase Credentials</h3>
+<p>Once the project is ready, open <code>.env.example</code> from the project directory. You need 4 credentials from Supabase:</p>
+
+<pre><code># Database
+DATABASE_URL=
+
+# Supabase (Database & Storage)
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=</code></pre>
+
+<h4>1. DATABASE_URL</h4>
+<p>Click <strong>Connect</strong> from your project top bar:</p>
+<img src="./image/image1.png" alt="Supabase Connect button screenshot">
+<p>A dialog opens. Select <strong>Direct</strong> then <strong>Session Pooler</strong>. Scroll down, copy the <strong>Connection string</strong> and paste it beside <code>DATABASE_URL</code>. Replace <code>[YOUR-PASSWORD]</code> with the previously saved password (without brackets):</p>
+<img src="./image/image2.png" alt="Connection string dialog screenshot">
+<blockquote><strong>Note:</strong> If your password contains special characters (e.g. @, %), it needs to be URL-encoded before use. A quick ChatGPT or Gemini prompt can do that.</blockquote>
+
+<h4>2. NEXT_PUBLIC_SUPABASE_URL</h4>
+<p>You will find this on the project homepage:</p>
+<img src="./image/image3.png" alt="Supabase project URL screenshot">
+
+<h4>3. NEXT_PUBLIC_SUPABASE_ANON_KEY & SUPABASE_SERVICE_ROLE_KEY</h4>
+<p>Go to left sidebar <strong>Project Settings</strong> → <strong>API Keys</strong> → <strong>Legacy anon, service_role API keys</strong>:</p>
+<img src="./image/image4.png" alt="Supabase API keys screenshot">
+
+<h3>3.3 Configure Authentication</h3>
+<ol>
+<li>Go to <strong>Authentication</strong> → <strong>Sign In/Providers</strong> in Supabase.</li>
+<li>Disable <strong>"Confirm email"</strong> for now.</li>
+</ol>
+<img src="./image/image5.png" alt="Disable confirm email screenshot">
+<blockquote><strong>Note:</strong> You can enable "Confirm email" later. We disable it because the free tier only allows a limited number of email confirmations.</blockquote>
+
+<h3>3.4 Run Database Migrations</h3>
+<ol>
+<li>Open the file <code>drizzle/full-migration.sql</code> from <code>smart-proposal-generator</code>.</li>
+<li>Copy all contents into the Supabase SQL Editor (left sidebar):</li>
+</ol>
+<img src="./image/image6.png" alt="SQL Editor screenshot">
+<ol start="3">
+<li>Click <strong>"Run"</strong>.</li>
+</ol>
+
+<h3>3.5 Create Storage Bucket for Logos</h3>
+<p>The app uses Supabase Storage to store organization logos. You must create this bucket manually in the Supabase Dashboard:</p>
+<ol>
+<li>Go to your Supabase Project → <strong>Storage</strong> (in the left sidebar)</li>
+<li>Click <strong>"New bucket"</strong></li>
+<li>Fill in:
+  <ul>
+    <li><strong>Name:</strong> <code>logos</code></li>
+    <li><strong>Public bucket:</strong> Toggle <strong>ON</strong> (so logos are publicly accessible)</li>
+    <li><strong>File size limit:</strong> <code>5 MB</code> (matches the app's validation)</li>
+    <li><strong>Allowed MIME types:</strong> <code>image/png, image/jpeg, image/svg+xml</code></li>
+  </ul>
+</li>
+<li>Click <strong>"Create bucket"</strong></li>
+</ol>
+<blockquote><strong>Important:</strong> The bucket name must be exactly <code>logos</code> (lowercase). The app references this bucket name in <code>lib/actions/branding.actions.ts</code>.</blockquote>
+
+<h3>3.6 Apply Storage RLS Policies</h3>
+<p>After creating the bucket, run this SQL in Supabase SQL Editor to allow public access to logos and authenticated users to upload/update/delete:</p>
+
+<pre><code>-- Allow public SELECT access to logos bucket
+CREATE POLICY "Public Access to Logos"
+ON storage.objects
+FOR SELECT
+USING (bucket_id = 'logos');
+
+-- Allow authenticated users to upload/update/delete
+CREATE POLICY "Authenticated Users Can Upload Logos"
+ON storage.objects
+FOR INSERT
+TO authenticated
+WITH CHECK (bucket_id = 'logos');
+
+CREATE POLICY "Authenticated Users Can Update Logos"
+ON storage.objects
+FOR UPDATE
+TO authenticated
+USING (bucket_id = 'logos');
+
+CREATE POLICY "Authenticated Users Can Delete Logos"
+ON storage.objects
+FOR DELETE
+TO authenticated
+USING (bucket_id = 'logos');</code></pre>
+
+<blockquote><strong>Note:</strong> This SQL is also available at <code>drizzle/storage-policies.sql</code> in your project.</blockquote>
+
+<h3>3.7 Enable pgvector</h3>
+<p>Run this in the Supabase SQL Editor (clear previous):</p>
+
+<pre><code>CREATE EXTENSION IF NOT EXISTS vector;</code></pre>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 4                                                      -->
+<!-- ============================================================ -->
+<section id="s4">
+<h2>4. Deploy to Netlify</h2>
+
+<h3>4.1 Connect Netlify to GitHub</h3>
+<ol>
+<li>Log in to <a href="https://netlify.com" target="_blank">netlify.com</a>.</li>
+<li>Click <strong>"Add new site"</strong>.</li>
+<li>Click <strong>"GitHub"</strong> and authorize Netlify.</li>
+</ol>
+<img src="./image/image7.png" width="400" alt="Netlify add site screenshot">
+<ol start="4">
+<li>Search for your repository and select it.</li>
+</ol>
+<img src="./image/image8.png" width="400" alt="Select repository screenshot">
+
+<h3>4.2 Configure Build Settings</h3>
+<ol>
+<li>Pick a project name that is available:</li>
+</ol>
+<img src="./image/image9.png" width="400" alt="Netlify project name screenshot">
+<ol start="2">
+<li>Keep <strong>Build Settings</strong> as they are:</li>
+</ol>
+<img src="./image/image10.png" width="400" alt="Netlify build settings screenshot">
+
+<h3>4.3 Add Environment Variables</h3>
+<p>Click <strong>"Environment variables"</strong>:</p>
+<img src="./image/image11.png" width="400" alt="Netlify env vars button screenshot">
+<p>Copy all variables from <code>.env.example</code> and paste them there:</p>
+<img src="./image/image12.png" width="400" alt="Netlify env vars paste screenshot">
+
+<p>Now, scroll up to the <strong>Project name</strong> field and find the site URL. Place it under <code>NEXT_PUBLIC_SITE_URL</code>:</p>
+<img src="./image/image13.png" width="400" alt="Site URL config screenshot">
+
+<p>Click <strong>Deploy</strong>.</p>
+
+<blockquote><strong>Security tip:</strong> Netlify encrypts these values. Never commit them to Git.</blockquote>
+
+<h3>4.4 Deploy</h3>
+<p>Click <strong>"Deploy"</strong>. Netlify will install dependencies, build the app, and deploy it to a URL like <code>https://random-words-123456.netlify.app</code>.</p>
+<blockquote>The first build takes 2-5 minutes. This is normal.</blockquote>
+
+<h3>4.5 Update Supabase Redirect URLs</h3>
+<p>Once your site is live, copy the Netlify URL. Go back to Supabase → <strong>Authentication</strong> → <strong>URL Configuration</strong> and update <strong>Site URL</strong> to your Netlify URL.</p>
+<img src="./image/image14.png" width="400" alt="Supabase redirect URL screenshot">
+
+<h3>4.6 Connect a Custom Domain (Optional)</h3>
+<ol>
+<li>In Netlify, go to <strong>Site settings</strong> → <strong>Domain management</strong>.</li>
+<li>Click <strong>"Add custom domain"</strong> and enter your domain (e.g. <code>proposals.your-agency.com</code>).</li>
+<li>Follow Netlify DNS instructions.</li>
+<li>Netlify provisions a free SSL certificate automatically.</li>
+</ol>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 5                                                      -->
+<!-- ============================================================ -->
+<section id="s5">
+<h2>5. Post-Deployment Checks</h2>
+<p>Run through this checklist to make sure everything works:</p>
+
+<ul class="checklist">
+<li><span class="check">✅</span> <strong>Site Loads</strong> — Visit your Netlify URL. You should see the <strong>Sign In</strong> page.</li>
+<li><span class="check">✅</span> <strong>Sign Up Works</strong> — Click <strong>"Sign Up"</strong> and create an account. You should receive a confirmation email (if SMTP is configured).</li>
+<li><span class="check">✅</span> <strong>Sign In Works</strong> — Sign in with your new account. You should land on the <strong>Dashboard</strong>.</li>
+<li><span class="check">✅</span> <strong>Create an Organization</strong> — You will be prompted to create an organization (e.g. "My Agency"). This is required for data isolation.</li>
+<li><span class="check">✅</span> <strong>AI Generation Works</strong> — Go to <strong>Proposals</strong> → <strong>New Proposal</strong>. Select an AI provider and generate a test proposal.</li>
+<li><span class="check">✅</span> <strong>Navigation Works</strong> — Navigate through <strong>Proposals</strong>, <strong>Templates</strong>, <strong>Knowledge Base</strong>, and <strong>Settings</strong>. No error pages should appear.</li>
+<li><span class="check">✅</span> <strong>Custom Domain (if set)</strong> — Visit your custom domain. It should load with a valid SSL certificate.</li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 6                                                      -->
+<!-- ============================================================ -->
+<section id="s6">
+<h2>6. Troubleshooting</h2>
+
+<h3>Build Fails on Netlify</h3>
+<ul>
+<li>Check build logs in Netlify (Deploy → Deploy log).</li>
+<li>Common fixes:
+<ul>
+<li>Make sure <strong>Base directory</strong> is set to <code>smart-proposal-generator</code>.</li>
+<li>Ensure all environment variables are added.</li>
+<li>Check that Node.js version is set to <strong>18+</strong> (Site settings → Build & deploy → Environment).</li>
+</ul>
+</li>
+</ul>
+
+<h3>Database Connection Error</h3>
+<ul>
+<li>Verify your <code>DATABASE_URL</code> in Netlify environment variables.</li>
+<li>Make sure you replaced "PASSWORD" with the actual database password.</li>
+<li>Check Supabase → Database → Connection status.</li>
+</ul>
+
+<h3>Sign In / Sign Up Not Working</h3>
+<ul>
+<li>Check Supabase → Authentication → <strong>Providers</strong> — is Email enabled?</li>
+<li>Check Supabase → Authentication → <strong>URL Configuration</strong> — does Site URL match your Netlify URL?</li>
+<li>Check browser developer console (F12 → Console) for errors.</li>
+</ul>
+
+<h3>AI Provider Returns Errors</h3>
+<ul>
+<li>Verify your API key in Netlify environment variables.</li>
+<li>Check if the provider service is operational.</li>
+<li>Try a different provider (e.g. switch from OpenAI to Groq).</li>
+</ul>
+
+<h3>404 on Page Refresh</h3>
+<ul>
+<li>Trigger a new deploy (Netlify → Deploy → Trigger deploy → Clear cache and deploy).</li>
+<li>Next.js client-side navigation should work automatically with correct build settings.</li>
+</ul>
+
+<h3>Need Help?</h3>
+<ul>
+<li><strong>Documentation:</strong> Check the other guides in the <code>docs/</code> folder.</li>
+<li><strong>Support:</strong> Email support@neoai.dev</li>
+<li><strong>GitHub Issues:</strong> Open an issue on your GitHub repository.</li>
+</ul>
+
+<hr style="margin-top:48px;border:none;border-top:1px solid var(--hairline);">
+<p style="text-align:center;color:var(--muted-text);font-size:.8125rem;margin-top:24px;"><em>Thank you for choosing Neo AI. We built this tool to help you win more proposals.</em> 🚀</p>
+</section>
+
+</div><!-- .content -->
+</div><!-- .main -->
+</div><!-- .layout -->
+
+<script>
+const s=document.getElementById('sidebar'),o=document.getElementById('overlay'),m=document.getElementById('menuToggle');
+m.onclick=()=>{s.classList.toggle('open');o.classList.toggle('open')};
+o.onclick=()=>{s.classList.remove('open');o.classList.remove('open')};
+const secs=document.querySelectorAll('section[id]'),links=document.querySelectorAll('.sidebar-nav a');
+function u(){let c='';secs.forEach(s=>{const t=window.scrollY,o=s.offsetTop-100,h=s.offsetHeight;if(t>=o&&t<o+h)c=s.id});links.forEach(l=>{l.classList.remove('active');if(l.getAttribute('href')==='#'+c)l.classList.add('active')})}
+window.addEventListener('scroll',u);window.addEventListener('load',u);
+links.forEach(l=>l.addEventListener('click',()=>{if(window.innerWidth<=768){s.classList.remove('open');o.classList.remove('open')}}));
+</script>
+
+</body>
+</html>
